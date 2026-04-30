@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@taquito/taquito": "^24.3.0",
+    "@taquito/utils": "^24.3.0"
+  }
+}

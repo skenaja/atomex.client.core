@@ -138,9 +138,8 @@ namespace Atomex.Cryptography
             var leadingZeroCount = data.TakeWhile(c => c == '1').Count();
             var leadingZeros = Enumerable.Repeat((byte)0, leadingZeroCount);
 
-            var bytesWithoutLeadingZeros = intData
-                .ToByteArray()
-                .Reverse()// to big endian
+            var bytesWithoutLeadingZeros = Enumerable
+                .Reverse(intData.ToByteArray())// to big endian
                 .SkipWhile(b => b == 0);//strip sign byte
 
             var result = leadingZeros

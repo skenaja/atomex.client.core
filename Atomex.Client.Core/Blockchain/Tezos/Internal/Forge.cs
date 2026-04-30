@@ -121,7 +121,7 @@ namespace Atomex.Blockchain.Tezos.Internal
         }
         public static string forge_array(string value)
         {
-            var bytes = BitConverter.GetBytes(value.Length / 2).Reverse().ToArray();
+            var bytes = Enumerable.Reverse(BitConverter.GetBytes(value.Length / 2)).ToArray();
             return bytes.ToHexString() + value;
         }
 

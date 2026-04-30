@@ -1,0 +1,286 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: #0d1117;
+  color: #d1d5db;
+}
+
+a {
+  color: #58a6ff;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.small {
+  font-size: 12px;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.sub {
+  color: #8b949e;
+  margin: 4px 0;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+footer {
+  margin-top: 64px;
+  padding-top: 16px;
+  border-top: 1px dashed #30363d;
+}
+
+.banner {
+  margin: 24px 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  border: 1px solid;
+  line-height: 1.5;
+}
+
+.banner.pass {
+  background: #0f2818;
+  border-color: #2ea043;
+  color: #adf5be;
+}
+
+.banner.fail {
+  background: #2d0b0b;
+  border-color: #f85149;
+  color: #ffb4af;
+}
+
+.error {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid #f85149;
+  background: #2d0b0b;
+  color: #ffb4af;
+  font-size: 13px;
+}
+
+.link {
+  background: none;
+  border: none;
+  color: #58a6ff;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+section {
+  margin: 32px 0;
+}
+
+section h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.vectors pre {
+  background: #161b22;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #30363d;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 8px 0 16px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 56px 200px 1fr;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: #11161d;
+  border: 1px solid #21262d;
+  font-size: 13px;
+  align-items: center;
+  text-align: left;
+}
+
+.row.master {
+  border-color: #2f4d7a;
+  background: #0d1828;
+}
+
+.address-list .row {
+  grid-template-columns: 180px 1fr 130px 80px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.address-list .row:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.address-list .row.funded {
+  border-color: #2ea043;
+  background: #0e1d14;
+}
+
+.address-list .row.funded .balance {
+  color: #3fb950;
+  font-weight: 600;
+}
+
+.address-list .row.selected {
+  outline: 2px solid #58a6ff;
+}
+
+.address-list .row:hover:not(:disabled) {
+  background: #1a2230;
+}
+
+.balance {
+  text-align: right;
+  font-family: ui-monospace, monospace;
+}
+
+.reveal {
+  color: #8b949e;
+  text-align: right;
+}
+
+.status {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.status.pass { color: #3fb950; }
+.status.fail { color: #f85149; }
+
+.path {
+  color: #8b949e;
+}
+
+.value {
+  word-break: break-all;
+}
+
+/* Mnemonic form */
+.mnemonic-form textarea,
+.mnemonic-form input,
+.sweep-form input {
+  background: #0d1117;
+  color: #d1d5db;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mnemonic-form textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.mnemonic-form .row.inline {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.word-count {
+  color: #8b949e;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+button {
+  background: #21262d;
+  color: #d1d5db;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #30363d;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: #1f6feb;
+  border-color: #1f6feb;
+  color: #fff;
+  margin-top: 12px;
+}
+button.primary:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+/* Sweep form */
+.form-grid {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 12px;
+  align-items: start;
+  margin: 12px 0;
+}
+
+.form-grid label {
+  color: #8b949e;
+  font-size: 13px;
+  padding-top: 8px;
+}
+
+.invalid {
+  border-color: #f85149 !important;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.checkbox input {
+  margin-top: 3px;
+}
