@@ -25,7 +25,7 @@ const ED25519_ORDER =
 const TWO_POW_256 = 1n << 256n;
 
 // Mirror of TezosExtKey.PruneScalar (line 340-345). Standard Ed25519 clamping.
-function pruneScalar(data: Uint8Array): void {
+export function pruneScalar(data: Uint8Array): void {
   data[0] &= 0b11111000;
   data[SCALAR_BYTES - 1] &= 0b01111111;
   data[SCALAR_BYTES - 1] |= 0b01000000;
@@ -36,7 +36,7 @@ function pruneScalar(data: Uint8Array): void {
 //
 // Atomex calls Ed25519.GeneratePublicKeyFromExtended → ScalarMultBaseEncoded, which
 // reads the scalar as little-endian (Decode32 in BouncyCastle Ed25519.cs).
-function publicKeyFromExtended(extendedPrivateKey: Uint8Array): Uint8Array {
+export function publicKeyFromExtended(extendedPrivateKey: Uint8Array): Uint8Array {
   // Read first 32 bytes as little-endian scalar, reduce mod L, multiply base.
   // Reduction is mathematically transparent ((s mod L)*G == s*G) and keeps
   // noble happy if the clamped scalar happens to be ≥ L.

@@ -284,3 +284,107 @@ button.primary:hover:not(:disabled) {
 .checkbox input {
   margin-top: 3px;
 }
+
+/* Address finder */
+.finder {
+  text-align: left;
+}
+
+.finder textarea,
+.finder input:not([type="checkbox"]) {
+  background: #0d1117;
+  color: #d1d5db;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.finder textarea {
+  resize: vertical;
+  font-family: ui-monospace, monospace;
+}
+
+.finder-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #8b949e;
+  flex-wrap: wrap;
+}
+
+.finder .finder-range input {
+  width: 90px;
+}
+
+.finder-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 8px 0;
+}
+
+.finder-stage {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 12px;
+  align-items: center;
+}
+
+.finder-stage .checkbox {
+  margin: 6px 0;
+}
+
+.finder-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.finder-progress .bar {
+  height: 6px;
+  background: #21262d;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.finder-progress .fill {
+  height: 100%;
+  background: #1f6feb;
+  transition: width 0.2s;
+}
+
+.finder-progress .fill.done { background: #2ea043; }
+.finder-progress .fill.stopped { background: #d29922; }
+
+.finder-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.finder-actions button.primary {
+  margin-top: 0;
+}
+
+.finder-result {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  border: 1px solid;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.finder-result.found {
+  background: #0f2818;
+  border-color: #2ea043;
+}
+
+.finder-result.none {
+  background: #2a1f0b;
+  border-color: #d29922;
+}

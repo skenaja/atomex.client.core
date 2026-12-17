@@ -4,7 +4,7 @@ import { wordlist } from "@scure/bip39/wordlists/english.js";
 import { masterKeyFromSeed, type ExtKey } from "../crypto/bip32-ed25519";
 
 interface Props {
-  onMaster: (master: ExtKey, mnemonic: string) => void;
+  onMaster: (master: ExtKey, mnemonic: string, passphrase: string) => void;
   disabled?: boolean;
 }
 
@@ -35,7 +35,7 @@ export function MnemonicForm({ onMaster, disabled }: Props) {
     try {
       const seed = mnemonicToSeedSync(trimmed, passphrase);
       const master = masterKeyFromSeed(seed);
-      onMaster(master, trimmed);
+      onMaster(master, trimmed, passphrase);
     } catch (e) {
       setError(`Derivation failed: ${(e as Error).message}`);
     }

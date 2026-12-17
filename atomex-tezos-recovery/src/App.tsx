@@ -3,6 +3,7 @@ import { runVerification, type VerifyReport } from "./crypto/verify";
 import { MnemonicForm } from "./components/MnemonicForm";
 import { AddressList, type DerivedAddress } from "./components/AddressList";
 import { SweepForm } from "./components/SweepForm";
+import { FinderPanel } from "./components/FinderPanel";
 import type { ExtKey } from "./crypto/bip32-ed25519";
 import "./App.css";
 
@@ -29,6 +30,8 @@ function VerificationBanner({ report }: { report: VerifyReport }) {
 function App() {
   const report = useMemo(() => runVerification(), []);
   const [master, setMaster] = useState<ExtKey | null>(null);
+  const [mnemonic, setMnemonic] = useState("");
+  const [passphrase, setPassphrase] = useState("");
   const [selected, setSelected] = useState<DerivedAddress | null>(null);
   const [rpcUrl, setRpcUrl] = useState(DEFAULT_RPC);
   const [showVectors, setShowVectors] = useState(false);
@@ -80,8 +83,10 @@ function App() {
       {report.allPass && (
         <>
           <MnemonicForm
-            onMaster={(m) => {
+            onMaster={(m, words, pass) => {
               setMaster(m);
+              setMnemonic(words);
+              setPassphrase(pass);
               setSelected(null);
             }}
           />
@@ -94,6 +99,12 @@ function App() {
               selectedPath={selected?.path}
             />
           )}
+
+          <FinderPanel
+            initialMnemonic={mnemonic}
+            initialPassphrase={passphrase}
+            onUseKey={setSelected}
+          />
 
           {selected && (selected.account?.balanceMutez ?? 0) > 0 && (
             <SweepForm
